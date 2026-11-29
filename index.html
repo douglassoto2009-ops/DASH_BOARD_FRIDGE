@@ -198,6 +198,124 @@ button{font-size:14px;padding:6px 10px}
 .spotify-controls{white-space:nowrap;-webkit-flex:none;flex:none}
 .spotify-controls button{min-width:44px;margin-left:3px;padding:4px;font-size:19px}
 .spotify-controls button:disabled{opacity:.45}
+
+/* Tarjetas del hogar. Flexbox con prefijo para Safari de iOS 9. */
+body{background:#edf1f5}
+body.dark{background:#121923}
+.dashboard{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:stretch;align-content:stretch}
+.dashboard .slot{width:38%;display:-webkit-flex;display:flex}
+.dashboard .clock-slot,.dashboard .shop-slot{width:62%}
+.dashboard .slot>.card{width:100%;border-top-width:3px;border-radius:20px;box-shadow:0 2px 8px rgba(31,50,70,.08)}
+.dashboard .clock,.dashboard .weather{min-height:122px}
+#compact-hour{font-size:44px;font-weight:600;line-height:1.02}
+#compact-city{margin-top:5px}
+#weather-small .temp{font-weight:600}
+#open-weather{background:#dcefff;border-right-color:#c4def4;border-bottom-color:#c4def4;border-left-color:#c4def4}
+.dark #open-weather{background:#1c3449;border-right-color:#36546e;border-bottom-color:#36546e;border-left-color:#36546e}
+#shop-card h2{font-size:22px}
+#open-calendar caption{margin-top:8px}
+#open-calendar td{height:29px}
+.spotify-bar{border-radius:16px;background:#f8fafc;margin-bottom:6px;padding-top:7px;padding-bottom:7px}
+.dark .spotify-bar{background:#1b2226}
+@media (min-width:661px){
+  .dashboard{-webkit-align-content:flex-start;align-content:flex-start}
+  .dashboard .clock-slot,.dashboard .weather-slot{height:35%}
+  .dashboard .shop-slot,.dashboard .calendar-slot{height:65%;min-height:0}
+  .dashboard .slot>.card{min-height:0}
+  .dashboard .shop-slot .card{height:auto}
+  .dashboard .calendar{overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+@media (max-width:660px){
+  .dashboard .slot{width:100%}
+  #shop-card{min-height:365px}
+  #open-calendar{min-height:250px}
+}
+/* Panel de cocina: tres controles arriba y dos espacios de trabajo abajo. */
+body{background:#e9eff6}
+body.dark{background:#0e1723}
+.dashboard .slot>.card{border:0;border-radius:24px;box-shadow:0 4px 16px rgba(18,33,53,.10)}
+.dashboard .clock-slot,.dashboard .weather-slot{width:30%}
+.dashboard .timer-slot{width:40%;display:-webkit-flex;display:flex}
+.dashboard .clock,.dashboard .weather{-webkit-justify-content:center;justify-content:center}
+#open-weather{background:#dceeff;color:#142f49}
+.dark #open-weather{background:#18364f;color:#edf6ff}
+#compact-hour,#weather-small .temp{font-size:36px;line-height:1.06}
+#open-clock .hint,#open-weather .hint{display:none}
+#weather-state{margin-top:4px;font-size:11px}
+.timer-card{-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;overflow:visible}
+.timer-card h2{margin:0 0 3px}
+.timer-dial{position:relative;width:100%;max-width:164px;cursor:ew-resize;color:#007d81}
+.dark .timer-dial{color:#5ee1da}
+.timer-dial svg{display:block;width:100%;height:78px}
+.timer-track{opacity:.22}
+.timer-value{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:24px;line-height:1;font-weight:600;color:#172e3c}
+.dark .timer-value{color:#eef5ff}
+.timer-actions{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:4px}
+.timer-actions button{min-width:44px;margin:0 2px}
+#timer-status{text-align:center;min-height:13px;font-size:11px}
+@media (min-width:661px){
+  .dashboard .clock-slot,.dashboard .weather-slot,.dashboard .timer-slot{height:36%;min-height:198px}
+  .dashboard .shop-slot,.dashboard .calendar-slot{height:64%;min-height:245px}
+  .dashboard{overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+@media (max-width:660px){
+  .dashboard .clock-slot,.dashboard .weather-slot{width:50%}
+  .dashboard .timer-slot{width:100%;-webkit-order:0;order:0}
+  .dashboard .shop-slot,.dashboard .calendar-slot{-webkit-order:1;order:1}
+}
+@media (max-width:420px){
+  #compact-hour,#weather-small .temp{font-size:30px}
+  .dashboard .clock,.dashboard .weather{padding:10px}
+}
+
+.dashboard .glance-slot{width:62%}
+.dashboard .timer-slot{width:38%}
+.dashboard .glance-card{padding:0;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row}
+.glance-card>section{width:50%;min-width:0;padding:14px;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;overflow:auto}
+#open-weather{border-radius:0 24px 24px 0}
+#open-clock{border-radius:24px 0 0 24px}
+.timer-dial{height:104px}
+.timer-dial svg{height:70px}
+.timer-value{top:37px;bottom:auto}
+.timer-guide{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px}
+@media (min-width:661px){
+  .dashboard .glance-slot,.dashboard .timer-slot{height:205px;min-height:0}
+  .dashboard .shop-slot,.dashboard .calendar-slot{height:calc(100% - 205px)}
+  .dashboard .timer-card{padding:6px}
+}
+@media (max-width:660px){
+  .dashboard .glance-slot,.dashboard .timer-slot{width:100%}
+  .dashboard .glance-card{min-height:128px}
+}
+
+.dashboard .glance-card{
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  padding:10px 12px;text-align:center;border:1px solid #bccbd6;
+}
+.dark .dashboard .glance-card{border-color:#428298;box-shadow:0 0 10px rgba(65,182,220,.27)}
+#glance-title{margin:0 0 2px}
+.glance-card>#open-clock,.glance-card>#open-weather{
+  background:transparent;width:100%;border:0;border-radius:0;min-height:44px;
+  padding:0;overflow:visible;color:inherit;
+}
+#compact-hour{font-size:44px}
+#compact-city{font-size:11px;margin:1px 0 0}
+#weather-small .weather-head{
+  display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+}
+#weather-small .temp{margin-right:8px;font-size:25px;white-space:nowrap}
+#weather-small .weather-icon{margin-right:5px;font-size:.85em}
+.glance-summary{text-align:left;font-size:13px;line-height:1.22}
+#weather-state{font-size:11px;margin-top:1px}
+@media(max-width:660px){.dashboard .glance-card{min-height:142px}}
+#timer-alarm{position:fixed;right:12px;bottom:12px;left:12px;z-index:9999;
+  max-width:440px;margin:auto;padding:12px 16px;background:#a52644;color:#fff;
+  border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+#timer-alarm button{margin-left:10px}
 </style>
 </head>
 <body>
@@ -207,26 +325,41 @@ button{font-size:14px;padding:6px 10px}
 <div class="actions"><button id="refresh" type="button" aria-label="Actualizar" title="Actualizar">⟳</button><button id="settings" type="button" aria-label="Ajustes" title="Ajustes">⚙</button></div>
 </header>
 <main class="dashboard">
+<div class="slot glance-slot"><div class="card glance-card"><h2 id="glance-title">Hora y Clima</h2><section id="open-clock" class="clock open-card" role="button" tabindex="0" aria-label="Ampliar relojes mundiales">
+<div id="clock-small"><strong id="compact-hour"></strong><div id="compact-city"></div></div>
+</section>
+<section id="open-weather" class="weather open-card" role="button" tabindex="0" aria-label="Ampliar clima">
+<div id="weather-small"></div><small id="weather-state" class="note"></small>
+</section></div></div>
+<div class="slot timer-slot"><section class="card timer-card" aria-labelledby="timer-title">
+<h2 id="timer-title">Temporizador</h2>
+<div id="timer-dial" class="timer-dial" role="slider" tabindex="0" aria-label="Minutos del temporizador" aria-valuemin="0" aria-valuemax="720" aria-valuenow="5" aria-valuetext="5 minutos">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 86" aria-hidden="true">
+<path class="timer-track" d="M164 80 A74 74 0 0 0 16 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+<path id="timer-arc" d="M164 80 A74 74 0 0 0 16 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+<circle id="timer-knob" cx="164" cy="80" r="7" fill="currentColor"/>
+</svg>
+<div id="timer-value" class="timer-value">05:00</div>
+<small class="timer-guide">Gira · 60 min por vuelta</small>
+</div>
+<div class="timer-actions">
+<button id="timer-minus" type="button" aria-label="Quitar un minuto">−</button>
+<button id="timer-play" class="primary" type="button">▶ Iniciar</button>
+<button id="timer-plus" type="button" aria-label="Agregar un minuto">+</button>
+<button id="timer-reset" type="button" aria-label="Reiniciar temporizador">↺</button>
+</div>
+<small id="timer-status" role="status"></small>
+</section></div>
 <div class="slot shop-slot"><section id="shop-card" class="card">
 <div class="bar"><h2>Lista de la compra</h2></div><small id="shop-state"></small>
 <ul id="items" class="items" aria-label="Productos en la lista"></ul>
 <div id="quick-add" class="quick-add" role="group" aria-label="Agregar productos básicos"></div>
 <div class="bar foot"><button id="add" class="primary" type="button">+ Agregar</button><button id="clear-small" type="button">Limpiar lista</button></div>
 </section></div>
-<aside class="dashboard-side" aria-label="Reloj, clima y calendario">
-<div class="slot"><section id="open-clock" class="card clock open-card" role="button" tabindex="0" aria-label="Ampliar relojes mundiales">
-<div class="bar"><h2>Reloj</h2><span class="hint" aria-hidden="true">Ver relojes del mundo</span></div>
-<div id="clock-small"><strong id="compact-hour"></strong><div id="compact-city"></div></div>
-</section></div>
-<div class="slot"><section id="open-weather" class="card weather open-card" role="button" tabindex="0" aria-label="Ampliar clima">
-<div class="bar"><h2>Clima</h2><span class="hint" aria-hidden="true">Ver pronóstico</span></div>
-<div id="weather-small"></div><small id="weather-state" class="note"></small>
-</section></div>
-<div class="slot"><section id="open-calendar" class="card calendar open-card" role="button" tabindex="0" aria-label="Ampliar calendario">
+<div class="slot calendar-slot"><section id="open-calendar" class="card calendar open-card" role="button" tabindex="0" aria-label="Ampliar calendario">
 <div class="bar"><h2>Calendario</h2><span class="hint" aria-hidden="true">Ampliar</span></div>
 <div id="calendar-small"></div><small id="calendar-state" class="note"></small>
 </section></div>
-</aside>
 </main>
 <section id="spotify-bar" class="spotify-bar" aria-label="Spotify">
   <div class="spotify-now"><strong id="spotify-track">Spotify</strong><small id="spotify-artist" role="status">Comprobando conexión…</small></div>
@@ -260,6 +393,10 @@ button{font-size:14px;padding:6px 10px}
 </div>
 </div>
 </section>
+<div id="timer-alarm" hidden>
+<strong role="alert">¡Tiempo terminado!</strong>
+<button id="timer-silence" type="button">Silenciar</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -271,7 +408,7 @@ button{font-size:14px;padding:6px 10px}
     googleCalendarApiKey: '',
     timeUrl: 'https://worldtimeapi.org/api/timezone/Etc/UTC',
     weatherUrl: 'https://api.open-meteo.com/v1/forecast?latitude=15.5042&longitude=-88.0250' +
-      '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+      '¤t=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
       '&timezone=America%2FTegucigalpa&forecast_days=7'
   };
   var DAY = 86400000;
@@ -475,6 +612,7 @@ button{font-size:14px;padding:6px 10px}
     var selected = CITIES[settings.clockCity];
     put(id('compact-hour'), time(cityDate(ms, selected), false));
     put(id('compact-city'), selected[0]);
+    id('compact-city').hidden = selected === CITIES[0];
     if (view === 'clock') {
       clockFields.forEach(function (cell, index) {
         var date = cityDate(ms, cell.city);
@@ -581,9 +719,15 @@ button{font-size:14px;padding:6px 10px}
         temperature.appendChild(el('span', degree(current.temperature_2m) + 'C'));
         head.appendChild(temperature);
       }
-      head.appendChild(el('div', condition(code) + ' · Máx. ' +
-        degree(daily.temperature_2m_max[todayIndex]) + ' / Mín. ' + degree(daily.temperature_2m_min[todayIndex])));
-      head.appendChild(el('div', 'San Pedro Sula · Hoy', 'muted'));
+      if (expanded) { head.appendChild(el('div', condition(code) + ' · Máx. ' +
+        degree(daily.temperature_2m_max[todayIndex]) + ' / Mín. ' + degree(daily.temperature_2m_min[todayIndex]))); }
+      else {
+        var summary = el('div', undefined, 'glance-summary');
+        summary.appendChild(el('div', condition(code)));
+        summary.appendChild(el('div', 'San Pedro Sula, Honduras'));
+        head.appendChild(summary);
+      }
+      if (expanded) { head.appendChild(el('div', 'San Pedro Sula · Hoy', 'muted')); }
       root.appendChild(head);
     }
     if (!expanded) { return; }
@@ -1209,6 +1353,199 @@ button{font-size:14px;padding:6px 10px}
       'Clave activa durante esta sesión.') : 'Clave eliminada.');
     refresh();
   };
+  function setupTimer() {
+    var limit = 720;
+    var turn = 2 * Math.PI;
+    var lastAngle = null;
+    var dragMinutes = 0;
+    var dial = id('timer-dial');
+    var play = id('timer-play');
+    var minus = id('timer-minus');
+    var plus = id('timer-plus');
+    var saved = read('kitchenTimer', {});
+    var minutes = typeof saved.minutes === 'number' ? Math.max(0, Math.min(limit, saved.minutes)) : 5;
+    var remaining = typeof saved.remaining === 'number' ? Math.max(0, Math.min(minutes * 60, saved.remaining)) : minutes * 60;
+    var deadline = typeof saved.deadline === 'number' ? saved.deadline : 0;
+    var dragging = false;
+    var finished = !!saved.finished;
+    var alarmUntil = 0;
+    var nextBeep = 0;
+    var audio;
+    var tone;
+
+    function enableSound() {
+      try {
+        var Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) { return; }
+        if (!audio) { audio = new Audio(); }
+        if (audio.resume) {
+          var result = audio.resume();
+          if (result && result['catch']) { result['catch'](function () {}); }
+        }
+        beep(0);
+      } catch (error) {}
+    }
+    function beep(volume) {
+      if (!audio) { return; }
+      try {
+        var oscillator = audio.createOscillator();
+        var gain = audio.createGain();
+        var at = audio.currentTime;
+        oscillator.frequency.value = 1100;
+        gain.gain.setValueAtTime(volume, at);
+        gain.gain.setValueAtTime(volume, at + 0.32);
+        gain.gain.linearRampToValueAtTime(0, at + 0.42);
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+        oscillator.onended = function () { oscillator.disconnect(); gain.disconnect(); };
+        oscillator.start(at);
+        oscillator.stop(at + 0.42);
+        tone = oscillator;
+      } catch (error) {}
+    }
+    function silence() {
+      alarmUntil = 0;
+      if (tone) {
+        try { tone.stop(0); } catch (error) {}
+        tone = null;
+      }
+    }
+    id('timer-silence').onclick = function () {
+      silence();
+      finished = false;
+      persist();
+      render();
+    };
+    function persist() {
+      save('kitchenTimer', {minutes:minutes, remaining:remaining, deadline:deadline, finished:finished});
+    }
+    function render() {
+      if (deadline) {
+        remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        if (!remaining) {
+          deadline = 0;
+          finished = true;
+          alarmUntil = Date.now() + 30000;
+          nextBeep = 0;
+          persist();
+        }
+      }
+      var cycle = (remaining % 3600) / 3600;
+      var fraction = Math.min(1, cycle * 2);
+      var angle = fraction * Math.PI;
+      var x = 90 + 74 * Math.cos(angle);
+      var y = 80 - 74 * Math.sin(angle);
+      id('timer-arc').setAttribute('d', fraction ? 'M164 80 A74 74 0 0 0 ' + x + ' ' + y : 'M164 80');
+      id('timer-knob').setAttribute('cx', x);
+      id('timer-knob').setAttribute('cy', y);
+      id('timer-knob').setAttribute('visibility', cycle > 0.5 ? 'hidden' : 'visible');
+      put(id('timer-value'), pad(Math.floor(remaining / 60)) + ':' + pad(remaining % 60));
+      put(play, deadline ? '❚❚ Pausar' : '▶ Iniciar');
+      play.disabled = !deadline && !minutes;
+      minus.disabled = !!deadline || minutes === 0;
+      plus.disabled = !!deadline || minutes === limit;
+      dial.setAttribute('aria-disabled', deadline ? 'true' : 'false');
+      dial.setAttribute('aria-valuenow', minutes);
+      dial.setAttribute('aria-valuetext', minutes + ' minutos');
+      put(id('timer-status'), finished ? '¡Tiempo terminado!' : '');
+      id('timer-alarm').hidden = !finished;
+    }
+    function change(value) {
+      if (deadline) { return; }
+      minutes = Math.max(0, Math.min(limit, value));
+      remaining = minutes * 60;
+      finished = false;
+      silence();
+      if (!dragging) { persist(); }
+      render();
+    }
+    function move(clientX, clientY) {
+      var bounds = dial.getBoundingClientRect();
+      if (!bounds.width || deadline) { return; }
+      var x = (clientX - bounds.left) / (bounds.width / 2) - 1;
+      // La parte inferior de la rueda es táctil, aunque solo se dibuja el semicírculo superior.
+      var y = (bounds.top + 64 - clientY) / (clientY > bounds.top + 64 ? 32 : 60);
+      if (x * x + y * y < 0.08) { return; }
+      var angle = Math.atan2(y, x);
+      if (lastAngle !== null) {
+        var delta = angle - lastAngle;
+        if (delta > Math.PI) { delta -= turn; }
+        if (delta < -Math.PI) { delta += turn; }
+        dragMinutes = Math.max(0, Math.min(limit, dragMinutes + delta / turn * 60));
+        var rounded = Math.round(dragMinutes);
+        if (rounded !== minutes) { change(rounded); }
+      }
+      lastAngle = angle;
+    }
+    function startDrag(clientX, clientY) {
+      dragging = true;
+      lastAngle = null;
+      dragMinutes = minutes;
+      move(clientX, clientY);
+    }
+    dial.addEventListener('touchstart', function (event) {
+      if (deadline || event.touches.length !== 1) { return; }
+      event.preventDefault();
+      startDrag(event.touches[0].clientX, event.touches[0].clientY);
+    }, false);
+    dial.addEventListener('touchmove', function (event) {
+      if (!dragging || !event.touches.length) { return; }
+      event.preventDefault();
+      move(event.touches[0].clientX, event.touches[0].clientY);
+    }, false);
+    function endDrag() {
+      if (!dragging) { return; }
+      dragging = false;
+      persist();
+    }
+    dial.addEventListener('touchend', endDrag, false);
+    dial.addEventListener('touchcancel', endDrag, false);
+    dial.onmousedown = function (event) {
+      if (deadline || event.button !== 0) { return; }
+      event.preventDefault();
+      dial.focus();
+      startDrag(event.clientX, event.clientY);
+    };
+    document.addEventListener('mousemove', function (event) {
+      if (dragging) { move(event.clientX, event.clientY); }
+    });
+    document.addEventListener('mouseup', endDrag);
+    dial.onkeydown = function (event) {
+      var key = event.keyCode;
+      if (key === 37 || key === 38 || key === 39 || key === 40 || key === 36 || key === 35) {
+        event.preventDefault();
+        change(key === 36 ? 0 : key === 35 ? limit : minutes + (key === 37 || key === 38 ? 1 : -1));
+      }
+    };
+    minus.onclick = function () { change(minutes - 1); };
+    plus.onclick = function () { change(minutes + 1); };
+    id('timer-reset').onclick = function () { deadline = 0; change(minutes); };
+    play.onclick = function () {
+      if (deadline) {
+        render();
+        deadline = 0;
+      } else if (minutes) {
+        silence();
+        enableSound();
+        remaining = remaining || minutes * 60;
+        finished = false;
+        deadline = Date.now() + remaining * 1000;
+      }
+      persist();
+      render();
+    };
+    render();
+    setInterval(function () {
+      if (deadline) { render(); }
+      var now = Date.now();
+      if (now < alarmUntil && now >= nextBeep) {
+        beep(0.60);
+        nextBeep = now + 1000;
+      }
+    }, 250);
+  }
+
+  setupTimer();
   buildClocks();
   buildQuickAdd();
   applySettings();
