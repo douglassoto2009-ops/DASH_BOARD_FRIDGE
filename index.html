@@ -3,6 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-title" content="KD Smart Home">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f2ec">
 <title>KD Smart Home</title>
@@ -189,15 +190,6 @@ button{font-size:14px;padding:6px 10px}
 .quick-add button:disabled{opacity:.65;cursor:default}
 @media (max-width:660px){#shop-card{min-height:365px}}
 
-.spotify-bar{width:100%;max-width:1100px;margin:0 auto;padding:4px 20px 10px;
-  -webkit-flex:none;flex:none;display:-webkit-flex;display:flex;
-  -webkit-align-items:center;align-items:center}
-.spotify-now{min-width:0;-webkit-flex:1;flex:1;margin-right:8px}
-.spotify-now strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.spotify-now small{display:block;word-wrap:break-word}
-.spotify-controls{white-space:nowrap;-webkit-flex:none;flex:none}
-.spotify-controls button{min-width:44px;margin-left:3px;padding:4px;font-size:19px}
-.spotify-controls button:disabled{opacity:.45}
 
 /* Tarjetas del hogar. Flexbox con prefijo para Safari de iOS 9. */
 body{background:#edf1f5}
@@ -215,8 +207,6 @@ body.dark{background:#121923}
 #shop-card h2{font-size:22px}
 #open-calendar caption{margin-top:8px}
 #open-calendar td{height:29px}
-.spotify-bar{border-radius:16px;background:#f8fafc;margin-bottom:6px;padding-top:7px;padding-bottom:7px}
-.dark .spotify-bar{background:#1b2226}
 @media (min-width:661px){
   .dashboard{-webkit-align-content:flex-start;align-content:flex-start}
   .dashboard .clock-slot,.dashboard .weather-slot{height:35%}
@@ -316,21 +306,37 @@ body.dark{background:#0e1723}
   max-width:440px;margin:auto;padding:12px 16px;background:#a52644;color:#fff;
   border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
 #timer-alarm button{margin-left:10px}
+
+#panel>.top>div:first-child{min-width:0;-webkit-flex:1 1 auto;flex:1 1 auto;word-wrap:break-word}
+#panel>.top .actions{-webkit-flex:none;flex:none}
+#panel>.top .actions button{width:48px;height:48px}
+#panel h1{line-height:1.15}
+.timer-actions{-webkit-justify-content:center;justify-content:center;max-width:100%}
+.timer-actions button{min-height:64px;margin:0 4px}
+#timer-minus,#timer-plus{min-width:64px;font-size:32px;line-height:1}
+#timer-play{min-width:106px;font-size:19px}
+#timer-reset{min-width:50px;font-size:22px}
+.dashboard .timer-card{padding:10px}
+@media(min-width:661px){
+  .dashboard .timer-slot{width:62%}
+  .dashboard .glance-slot{width:38%}
+  .dashboard .timer-slot,.dashboard .glance-slot{height:240px}
+  .dashboard .shop-slot,.dashboard .calendar-slot{height:calc(100% - 240px);min-height:285px}
+}
+@media(max-width:660px){
+  .dashboard .glance-slot,.dashboard .timer-slot{width:100%}
+  #timer-minus,#timer-plus{min-width:56px}
+  .timer-actions button{margin:0 2px}
+}
 </style>
 </head>
 <body>
 <div id="panel">
 <header class="top">
 <div><h1>KD Smart Home</h1><small id="header-date"></small><small id="status" role="status">Preparando el panel…</small></div>
-<div class="actions"><button id="refresh" type="button" aria-label="Actualizar" title="Actualizar">⟳</button><button id="settings" type="button" aria-label="Ajustes" title="Ajustes">⚙</button></div>
+<div class="actions"><button id="refresh" type="button" aria-label="Actualizar" title="Actualizar">↻</button><button id="settings" type="button" aria-label="Ajustes" title="Ajustes">⚙</button></div>
 </header>
 <main class="dashboard">
-<div class="slot glance-slot"><div class="card glance-card"><h2 id="glance-title">Hora y Clima</h2><section id="open-clock" class="clock open-card" role="button" tabindex="0" aria-label="Ampliar relojes mundiales">
-<div id="clock-small"><strong id="compact-hour"></strong><div id="compact-city"></div></div>
-</section>
-<section id="open-weather" class="weather open-card" role="button" tabindex="0" aria-label="Ampliar clima">
-<div id="weather-small"></div><small id="weather-state" class="note"></small>
-</section></div></div>
 <div class="slot timer-slot"><section class="card timer-card" aria-labelledby="timer-title">
 <h2 id="timer-title">Temporizador</h2>
 <div id="timer-dial" class="timer-dial" role="slider" tabindex="0" aria-label="Minutos del temporizador" aria-valuemin="0" aria-valuemax="720" aria-valuenow="5" aria-valuetext="5 minutos">
@@ -344,12 +350,18 @@ body.dark{background:#0e1723}
 </div>
 <div class="timer-actions">
 <button id="timer-minus" type="button" aria-label="Quitar un minuto">−</button>
-<button id="timer-play" class="primary" type="button">▶ Iniciar</button>
+<button id="timer-play" class="primary" type="button">Iniciar</button>
 <button id="timer-plus" type="button" aria-label="Agregar un minuto">+</button>
 <button id="timer-reset" type="button" aria-label="Reiniciar temporizador">↺</button>
 </div>
 <small id="timer-status" role="status"></small>
 </section></div>
+<div class="slot glance-slot"><div class="card glance-card"><h2 id="glance-title">Hora y Clima</h2><section id="open-clock" class="clock open-card" role="button" tabindex="0" aria-label="Ampliar relojes mundiales">
+<div id="clock-small"><strong id="compact-hour"></strong><div id="compact-city"></div></div>
+</section>
+<section id="open-weather" class="weather open-card" role="button" tabindex="0" aria-label="Ampliar clima">
+<div id="weather-small"></div><small id="weather-state" class="note"></small>
+</section></div></div>
 <div class="slot shop-slot"><section id="shop-card" class="card">
 <div class="bar"><h2>Lista de la compra</h2></div><small id="shop-state"></small>
 <ul id="items" class="items" aria-label="Productos en la lista"></ul>
@@ -361,14 +373,6 @@ body.dark{background:#0e1723}
 <div id="calendar-small"></div><small id="calendar-state" class="note"></small>
 </section></div>
 </main>
-<section id="spotify-bar" class="spotify-bar" aria-label="Spotify">
-  <div class="spotify-now"><strong id="spotify-track">Spotify</strong><small id="spotify-artist" role="status">Comprobando conexión…</small></div>
-  <div class="spotify-controls">
-    <button id="spotify-prev" type="button" aria-label="Canción anterior" disabled>⏮</button>
-    <button id="spotify-play" type="button" aria-label="Reproducir" disabled>▶</button>
-    <button id="spotify-next" type="button" aria-label="Canción siguiente" disabled>⏭</button>
-  </div>
-</section>
 </div>
 <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
 <header class="top dialog-head"><h2 id="dialog-title"></h2><button id="close" type="button">Cerrar</button></header>
@@ -427,7 +431,7 @@ body.dark{background:#0e1723}
   ];
   var BASICS = ['Huevos','Pan','Leche','Arroz','Frijoles','Pollo','Café','Azúcar','Aceite','Frutas',
     'Verduras','Agua','Jabón','Papel higiénico'];
-  var PRODUCT_ICONS = ['🍳','🍞','🍼','🍚','','🍗','☕','◈','◇','🍎','🌽','💧','◇','▤'];
+  var PRODUCT_ICONS = ['🍳','🍞','','🍚','','🍗','☕','◈','◇','🍎','🌽','💧','◇','▤'];
   var PRODUCT_COLORS = ['#e0a43a','#4a9be0','#c8447a','#4caf7d','#7a56c9','#d2691e'];
   var storageWorks = true;
   var settings = read('settings', { theme:'light', color:0, token:'' });
@@ -573,9 +577,9 @@ body.dark{background:#0e1723}
       try { googleForm(data, complete); }
       catch (error) { complete('La conexión alternativa no está disponible'); }
     }
-    if (useGoogleForm && action !== 'spotify') { alternate(); return; }
+    if (useGoogleForm) { alternate(); return; }
     request('POST', CONFIG.appsScriptUrl, data, function (error, response) {
-      if (action !== 'spotify' && error === 'Safari no recibió respuesta de Google') { alternate(); }
+      if (error === 'Safari no recibió respuesta de Google') { alternate(); }
       else { complete(error, response); }
     });
   }
@@ -1048,6 +1052,11 @@ body.dark{background:#0e1723}
   }
   function productIcon(index) {
     var icon = el('span', PRODUCT_ICONS[index] || '＋', 'product-icon');
+    if (BASICS[index] === 'Leche') {
+      icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" focusable="false">' +
+        '<path fill="#eff7ff" stroke="#326a9b" d="M7 2h9v3l3 4v13H5V9l2-4z"/>' +
+        '<path fill="#469ede" d="M6 12h12v6H6z"/><path fill="none" stroke="#326a9b" d="M5 9h14M7 5h9"/></svg>';
+    }
     if (BASICS[index] === 'Frijoles') {
       icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" focusable="false">' +
         '<path fill="#a14954" d="M20 4c-4-3-8 0-9 4-1 3-2 4-5 4-4 0-5 5-2 7 4 4 11 2 15-3 3-4 4-9 1-12z"/>' +
@@ -1280,58 +1289,7 @@ body.dark{background:#0e1723}
       if (event.keyCode === 13 || event.keyCode === 32) { event.preventDefault(); card.click(); }
     };
   }
-  var spotifyBusy = false;
-  var spotifyPlaying = false;
-  var spotifyAvailable = false;
-  var spotifyRetryAfter = 0;
-  var spotifyControls = ['spotify-prev','spotify-play','spotify-next'];
-
-  function setSpotifyControls(enabled) {
-    spotifyControls.forEach(function (name) { id(name).disabled = !enabled; });
-  }
-
-  function refreshSpotify(command) {
-    if (spotifyBusy || (document.hidden && !command) || Date.now() < spotifyRetryAfter) { return; }
-    if (!CONFIG.appsScriptUrl || !settings.token) {
-      put(id('spotify-artist'), 'Guarda la clave del conector en Ajustes.');
-      setSpotifyControls(false);
-      return;
-    }
-    spotifyBusy = true;
-    if (command) { setSpotifyControls(false); }
-    connector('spotify', { command:command || 'status' }, function (error, result) {
-      spotifyBusy = false;
-      if (error) {
-        if (result && result.retryAfter) { spotifyRetryAfter = Date.now() + result.retryAfter * 1000; }
-        put(id('spotify-artist'), error === 'Operación inválida' ?
-          'Actualiza la implementación de Code.gs en Apps Script.' : error);
-        setSpotifyControls(false);
-        return;
-      }
-      spotifyAvailable = !!result.configured;
-      if (!spotifyAvailable) {
-        put(id('spotify-track'), 'Spotify');
-        put(id('spotify-artist'), 'Pendiente de vincular: ejecuta autorizarSpotify y abre el enlace del registro.');
-        setSpotifyControls(false);
-        return;
-      }
-      if (command) {
-        setTimeout(function () { refreshSpotify(); }, 650);
-        return;
-      }
-      spotifyPlaying = !!result.playing;
-      put(id('spotify-track'), result.name || 'Spotify');
-      put(id('spotify-artist'), result.artist || result.message || 'Abre Spotify en el dispositivo que usará el audio.');
-      var control = id('spotify-play');
-      put(control, spotifyPlaying ? '❚❚' : '▶');
-      control.setAttribute('aria-label', spotifyPlaying ? 'Pausar' : 'Reproducir');
-      control.title = spotifyPlaying ? 'Pausar' : 'Reproducir';
-      setSpotifyControls(!!result.active);
-    });
-  }
-
   function refresh() {
-    refreshSpotify();
     loadTime();
     loadWeather();
     loadMonth(lastDay.slice(0, 7), true);
@@ -1345,11 +1303,6 @@ body.dark{background:#0e1723}
   }
   id('close').onclick = closeView;
   id('refresh').onclick = refresh;
-  id('spotify-prev').onclick = function () { refreshSpotify('previous'); };
-  id('spotify-next').onclick = function () { refreshSpotify('next'); };
-  id('spotify-play').onclick = function () { refreshSpotify(spotifyPlaying ? 'pause' : 'play'); };
-  setInterval(function () { if (spotifyAvailable) { refreshSpotify(); } }, 15000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { refreshSpotify(); } });
   id('settings').onclick = function () { openView('settings', 'Ajustes'); };
   id('add').onclick = function () { openView('shop', 'Agregar productos'); };
   bindCard('clock', 'Relojes mundiales');
@@ -1493,7 +1446,7 @@ body.dark{background:#0e1723}
       id('timer-knob').setAttribute('cy', y);
       id('timer-knob').setAttribute('visibility', cycle > 0.5 ? 'hidden' : 'visible');
       put(id('timer-value'), pad(Math.floor(remaining / 60)) + ':' + pad(remaining % 60));
-      put(play, deadline ? '❚❚ Pausar' : '▶ Iniciar');
+      put(play, deadline ? 'Pausar' : 'Iniciar');
       play.disabled = !deadline && !minutes;
       minus.disabled = !!deadline || minutes === 0;
       plus.disabled = !!deadline || minutes === limit;
@@ -1616,7 +1569,8 @@ body.dark{background:#0e1723}
   setInterval(refresh, 15 * 60000);
   function fitPanelToScreen() {
     // En Safari antiguo, 100vh puede incluir espacio cubierto por sus barras.
-    id('panel').style.height = window.innerWidth > 660 && window.innerHeight > 0 ?
+    var standalone = window.navigator && window.navigator.standalone === true;
+    id('panel').style.height = (standalone || window.innerWidth > 660) && window.innerHeight > 0 ?
       window.innerHeight + 'px' : '';
   }
   fitPanelToScreen();
@@ -1627,4 +1581,3 @@ body.dark{background:#0e1723}
 </script>
 </body>
 </html>
-
