@@ -812,7 +812,7 @@ body.dark{background:#0e1723}
     if (busy.weather) { return; }
     busy.weather = true;
     updateStatus();
-    request('GET', CONFIG.weatherUrl, null, function (error, data) {
+    function finish(error, data) {
       var daily = data && data.daily;
       if (!error && !(data && data.current && typeof data.current.temperature_2m === 'number' &&
           daily && Array.isArray(daily.time) && daily.time.length &&
@@ -833,6 +833,12 @@ body.dark{background:#0e1723}
       put(id('weather-state'), note);
       put(id('weather-detail-state'), error && weather ? note + ' · ' + error : note);
       source('weather', 'Clima: ' + (weather ? 'copia guardada' : error), error, !error);
+    }
+    request('GET', CONFIG.weatherUrl, null, function (error, data) {
+      if (!error || !settings.token) { finish(error, data); return; }
+      connector('weather', {}, function (backupError, response) {
+        finish(backupError, response && response.weather);
+      });
     });
   }
 
