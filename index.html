@@ -515,15 +515,68 @@ body.dark{background:#0e1723}
       xhr.send(payload ? JSON.stringify(payload) : null);
     } catch (error) { finish('Conexión no disponible'); }
   }
+  var useGoogleForm = false;
+  function googleForm(data, done) {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    var rid = '';
+    for (var i = 0; i < bytes.length; i++) { rid += ('0' + bytes[i].toString(16)).slice(-2); }
+    var frame = el('iframe');
+    frame.name = 'kd_' + rid;
+    frame.style.display = 'none';
+    frame.title = 'Conexión con Google';
+    var form = el('form');
+    form.style.display = 'none';
+    form.method = 'POST';
+    form.action = CONFIG.appsScriptUrl;
+    form.target = frame.name;
+    function field(name, value) {
+      var input = el('input');
+      input.type = 'hidden'; input.name = name; input.value = value;
+      form.appendChild(input);
+    }
+    function finish(error, response) {
+      clearTimeout(timer);
+      window.removeEventListener('message', receive);
+      if (form.parentNode) { form.parentNode.removeChild(form); }
+      if (frame.parentNode) { frame.parentNode.removeChild(frame); }
+      done(error, response);
+    }
+    function receive(event) {
+      if (!/^https:\/\/(?:[a-z0-9-]+[.-])*script\.googleusercontent\.com$/.test(event.origin) ||
+          !event.data || event.data.id !== rid) { return; }
+      useGoogleForm = true;
+      finish(null, event.data.data);
+    }
+    field('kdBridge', rid);
+    field('kdPayload', JSON.stringify(data));
+    var timer = setTimeout(function () { finish('Google no respondió por la vía alternativa'); }, 30000);
+    window.addEventListener('message', receive);
+    try {
+      document.body.appendChild(frame);
+      document.body.appendChild(form);
+      form.submit();
+    } catch (error) { finish('No se pudo abrir la conexión alternativa con Google'); }
+  }
+
   function connector(action, data, done) {
     if (!CONFIG.appsScriptUrl || !settings.token) { done('Conector sin configurar'); return; }
     data.action = action;
     data.token = settings.token;
-    request('POST', CONFIG.appsScriptUrl, data, function (error, response) {
+    function complete(error, response) {
       if (!error && (!response || response.ok !== true)) {
         error = response && response.error || 'Respuesta inválida del conector';
       }
       done(error, response);
+    }
+    function alternate() {
+      try { googleForm(data, complete); }
+      catch (error) { complete('La conexión alternativa no está disponible'); }
+    }
+    if (useGoogleForm && action !== 'spotify') { alternate(); return; }
+    request('POST', CONFIG.appsScriptUrl, data, function (error, response) {
+      if (action !== 'spotify' && error === 'Safari no recibió respuesta de Google') { alternate(); }
+      else { complete(error, response); }
     });
   }
   function source(key, label, error, synced) {
