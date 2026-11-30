@@ -527,7 +527,8 @@ body.dark{background:#0e1723}
     for (var i = 0; i < bytes.length; i++) { rid += ('0' + bytes[i].toString(16)).slice(-2); }
     var frame = el('iframe');
     frame.name = 'kd_' + rid;
-    frame.style.display = 'none';
+    frame.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0';
+    frame.setAttribute('aria-hidden', 'true');
     frame.title = 'Conexión con Google';
     var form = el('form');
     form.style.display = 'none';
@@ -577,7 +578,11 @@ body.dark{background:#0e1723}
       try { googleForm(data, complete); }
       catch (error) { complete('La conexión alternativa no está disponible'); }
     }
-    if (useGoogleForm) { alternate(); return; }
+    // En iOS 9, la app de inicio puede bloquear la redirección del XHR.
+    if (useGoogleForm || (window.navigator && window.navigator.standalone === true)) {
+      alternate();
+      return;
+    }
     request('POST', CONFIG.appsScriptUrl, data, function (error, response) {
       if (error === 'Safari no recibió respuesta de Google') { alternate(); }
       else { complete(error, response); }
@@ -1581,3 +1586,4 @@ body.dark{background:#0e1723}
 </script>
 </body>
 </html>
+
