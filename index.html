@@ -496,9 +496,9 @@ body.dark{background:#0e1723}
     try {
       xhr = new XMLHttpRequest();
       xhr.open(method, url, true);
-      xhr.timeout = 10000;
+      xhr.timeout = payload ? 30000 : 10000;
       xhr.ontimeout = timeout;
-      xhr.onerror = function () { finish('Sin conexión, CORS o TLS'); };
+      xhr.onerror = function () { finish(payload ? 'Safari no recibió respuesta de Google' : 'Sin conexión, CORS o TLS'); };
       xhr.onreadystatechange = function () {
         if (xhr.readyState !== 4) { return; }
         var result;
@@ -511,7 +511,7 @@ body.dark{background:#0e1723}
         finish(null, result);
       };
       if (payload) { xhr.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8'); }
-      watchdog = setTimeout(timeout, 10500);
+      watchdog = setTimeout(timeout, payload ? 30500 : 10500);
       xhr.send(payload ? JSON.stringify(payload) : null);
     } catch (error) { finish('Conexión no disponible'); }
   }
