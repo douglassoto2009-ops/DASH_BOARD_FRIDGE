@@ -4,8 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="KD Smart Home">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f2ec">
 <title>KD Smart Home</title>
 <style>
@@ -345,41 +344,6 @@ body.dark{background:#0e1723}
   #open-calendar td{height:34px}
 }
 @media(max-width:400px){.timer-actions button{min-width:52px}}
-
-/* v2: legibilidad, tacto, presets, agenda y alarma visual. Solo CSS compatible con iOS 9. */
-body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-input{-webkit-user-select:text;user-select:text}
-button{-webkit-transition:-webkit-transform .08s;transition:transform .08s}
-button:active:not(:disabled){-webkit-transform:scale(.96);transform:scale(.96)}
-h1{font-size:24px;font-weight:700}
-#header-date{font-size:15px}
-#light,#dark,#auto{margin-right:6px}
-#light[aria-pressed=true],#dark[aria-pressed=true],#auto[aria-pressed=true]{background:#326c4e;color:#fff;border-color:#326c4e}
-.item-check{font-size:20px;padding:6px 12px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-.item-mark{-webkit-flex:none;flex:none;width:28px;height:28px;min-width:28px;line-height:24px;border:2px solid #9aa7ad;border-radius:50%;text-align:center;font-size:16px;font-weight:700;margin-right:12px;color:#fff}
-.item-check[aria-pressed=true]{opacity:.6}
-#shop-count{font-size:13px;font-weight:400;margin-left:10px}
-#clear-done{min-height:64px}
-.agenda{margin-top:8px;border-top:1px solid rgba(120,135,140,.3);padding-top:6px;font-size:14px}
-.agenda-row{padding:3px 0;word-wrap:break-word}
-.presets{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin-top:6px}
-.presets .preset{min-height:40px;min-width:58px;margin:0 3px 3px;padding:0 8px;font-size:15px;border-radius:20px}
-.presets .preset[aria-pressed=true]{background:#007d81;border-color:#007d81;color:#fff}
-.dark .presets .preset[aria-pressed=true]{background:#1f9e9a;border-color:#1f9e9a}
-.presets .preset:disabled{opacity:.5}
-#timer-play,#timer-minus,#timer-plus,#timer-reset{min-height:58px}
-#timer-minus,#timer-plus{min-width:58px}
-.timer-dial{height:100px}
-@-webkit-keyframes ring{0%,100%{background-color:#fffdf8}50%{background-color:#ffc9d3}}
-@keyframes ring{0%,100%{background-color:#fffdf8}50%{background-color:#ffc9d3}}
-@-webkit-keyframes ringd{0%,100%{background-color:#1b2226}50%{background-color:#7a1f35}}
-@keyframes ringd{0%,100%{background-color:#1b2226}50%{background-color:#7a1f35}}
-.timer-card.ringing{-webkit-animation:ring .9s infinite;animation:ring .9s infinite}
-.dark .timer-card.ringing{-webkit-animation:ringd .9s infinite;animation:ringd .9s infinite}
-@media(min-width:661px){
-  .dashboard .timer-slot,.dashboard .glance-slot{height:272px}
-  .dashboard .shop-slot,.dashboard .calendar-slot{min-height:390px}
-}
 </style>
 </head>
 <body>
@@ -406,7 +370,6 @@ h1{font-size:24px;font-weight:700}
 <button id="timer-plus" type="button" aria-label="Agregar un minuto">+</button>
 <button id="timer-reset" type="button" aria-label="Reiniciar temporizador">↺</button>
 </div>
-<div id="timer-presets" class="presets"></div>
 <small id="timer-status" role="status"></small>
 </section></div>
 <div class="slot glance-slot"><div class="card glance-card"><h2 id="glance-title">Hora y Clima</h2><section id="open-clock" class="clock open-card" role="button" tabindex="0" aria-label="Ampliar relojes mundiales">
@@ -416,14 +379,14 @@ h1{font-size:24px;font-weight:700}
 <div id="weather-small"></div><small id="weather-state" class="note"></small>
 </section></div></div>
 <div class="slot shop-slot"><section id="shop-card" class="card">
-<div class="bar"><h2>Lista de la compra<small id="shop-count"></small></h2><button id="add" class="primary" type="button">+ Agregar</button></div><small id="shop-state"></small>
+<div class="bar"><h2>Lista de la compra</h2><button id="add" class="primary" type="button">+ Agregar</button></div><small id="shop-state"></small>
 <ul id="items" class="items" aria-label="Productos en la lista"></ul>
 <div id="quick-add" class="quick-add" role="group" aria-label="Agregar productos básicos"></div>
-<div class="bar foot"><button id="clear-done" type="button" hidden>Quitar comprados</button><button id="clear-small" type="button">Limpiar lista</button></div>
+<div class="bar foot"><button id="clear-small" type="button">Limpiar lista</button></div>
 </section></div>
 <div class="slot calendar-slot"><section id="open-calendar" class="card calendar open-card" role="button" tabindex="0" aria-label="Ampliar calendario">
 <div class="bar"><h2>Calendario</h2><span class="hint" aria-hidden="true">Ampliar</span></div>
-<div id="calendar-small"></div><div id="agenda-small" class="agenda"></div><small id="calendar-state" class="note"></small>
+<div id="calendar-small"></div><small id="calendar-state" class="note"></small>
 </section></div>
 </main>
 </div>
@@ -441,7 +404,7 @@ h1{font-size:24px;font-weight:700}
 <p class="note muted" id="shop-message" role="status"></p><div id="products"></div><button id="clear-large" type="button">Limpiar lista</button>
 </div>
 <div class="content" id="view-settings" hidden>
-<h3>Tema</h3><button id="light" type="button">Claro</button> <button id="dark" type="button">Oscuro</button> <button id="auto" type="button">Auto (noche)</button>
+<h3>Tema</h3><button id="light" type="button">Claro</button> <button id="dark" type="button">Oscuro</button>
 <h3>Color de acento</h3><div class="palette" id="palette"></div>
 <p id="google-local" class="settings-line muted" hidden>Google sin configurar. La lista se guarda en este navegador.</p>
 <form id="access-form" class="settings-line"><label for="access">Clave de Apps Script</label>
@@ -460,7 +423,7 @@ h1{font-size:24px;font-weight:700}
 
   // Configuración de despliegue. Introduzca la clave desde Ajustes.
   var CONFIG = {
-    appsScriptUrl: '',
+    appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyGFHN1SySZ3orqG5Y3cG-YtoGv78-AqTvCuTu4GLI9_3XKVwjtR_eSg5s0gPDypisL/exec',
     googleCalendarId: '',
     googleCalendarApiKey: '',
     timeUrl: 'https://worldtimeapi.org/api/timezone/Etc/UTC',
@@ -722,15 +685,8 @@ h1{font-size:24px;font-weight:700}
       return { control:cell, city:city, hour:hour, date:date };
     });
   }
-  function isDark() {
-    var h = honduras(now()).getUTCHours();
-    return settings.theme === 'dark' || (settings.theme === 'auto' && (h >= 19 || h < 6));
-  }
   function drawClocks() {
     var ms = now();
-    if (settings.theme === 'auto' && document.body.classList.contains('dark') !== isDark()) {
-      document.body.classList.toggle('dark', isDark());
-    }
     var selected = CITIES[settings.clockCity];
     put(id('compact-hour'), time(cityDate(ms, selected), false));
     put(id('compact-city'), selected[0]);
@@ -985,34 +941,11 @@ h1{font-size:24px;font-weight:700}
     if (cached) { return cached.source + (cached.partial ? ' · primeros 250 eventos' : ''); }
     return 'Eventos sin configurar';
   }
-  function drawAgenda(month) {
-    var root = id('agenda-small');
-    root.textContent = '';
-    var cached = months[month];
-    if (!cached) { return; }
-    var t = now();
-    var shown = 0;
-    cached.events.forEach(function (event) {
-      if (shown >= 3) { return; }
-      var endMs = event.allDay ? worldDate(event.end).getTime() + 21600000 : event.end;
-      if (endMs <= t) { return; }
-      var date = event.allDay ? worldDate(event.start) : honduras(event.start);
-      var when = hasEventOn(event, lastDay) ? (event.allDay ? 'Hoy' : 'Hoy ' + time(date, false)) :
-        DAYS[date.getUTCDay()].slice(0, 3) + ' ' + date.getUTCDate() + (event.allDay ? '' : ' ' + time(date, false));
-      var row = el('div', undefined, 'agenda-row');
-      row.appendChild(el('strong', when));
-      row.appendChild(el('span', ' · ' + event.title));
-      root.appendChild(row);
-      shown += 1;
-    });
-    if (!shown) { root.appendChild(el('div', 'Sin más eventos este mes', 'muted')); }
-  }
   function drawCalendar() {
     if (!lastDay) { return; }
     var current = lastDay.slice(0, 7);
     monthGrid('calendar-small', current, false);
     put(id('calendar-state'), calendarNote(current));
-    drawAgenda(current);
     if (view !== 'calendar' || !shownMonth) { return; }
     monthGrid('calendar-large', shownMonth, true);
     put(id('events-state'), calendarNote(shownMonth));
@@ -1186,20 +1119,14 @@ h1{font-size:24px;font-weight:700}
     var focusItem = focused && focused.getAttribute('data-item');
     root.textContent = '';
     if (!shopping.items.length) { root.appendChild(el('li', 'La lista está vacía', 'muted')); }
-    var pending = shopping.items.filter(function (n) { return productIndex(shopping.checked, n) < 0; });
-    var done = shopping.items.length - pending.length;
-    put(id('shop-count'), shopping.items.length ? done + ' de ' + shopping.items.length + ' comprados' : '');
-    id('clear-done').hidden = !done;
-    pending.concat(shopping.items.filter(function (n) { return productIndex(shopping.checked, n) >= 0; })).forEach(function (name) {
+    shopping.items.forEach(function (name) {
       var checked = productIndex(shopping.checked, name) >= 0;
       var row = el('li');
       var toggle = button('', function () { mutate('check', name, !checked); });
       toggle.className = 'item-check';
       toggle.setAttribute('aria-pressed', String(checked));
       toggle.setAttribute('data-item', name);
-      var mark = el('span', checked ? '✓' : '', 'item-mark');
-      mark.style.borderColor = COLORS[settings.color][1];
-      if (checked) { mark.style.backgroundColor = COLORS[settings.color][1]; }
+      var mark = el('span', checked ? '✓' : '○', 'item-mark');
       mark.setAttribute('aria-hidden', 'true');
       toggle.appendChild(mark);
       toggle.appendChild(el('span', name, 'item-name'));
@@ -1322,7 +1249,7 @@ h1{font-size:24px;font-weight:700}
 
   function applySettings() {
     if (!COLORS[settings.color]) { settings.color = 0; }
-    document.body.classList.toggle('dark', isDark());
+    document.body.classList.toggle('dark', settings.theme === 'dark');
     setThemePressed();
     var color = COLORS[settings.color][1];
     id('shop-card').style.borderTopColor = color;
@@ -1347,8 +1274,7 @@ h1{font-size:24px;font-weight:700}
   }
   function setThemePressed() {
     id('dark').setAttribute('aria-pressed', String(settings.theme === 'dark'));
-    id('light').setAttribute('aria-pressed', String(settings.theme !== 'dark' && settings.theme !== 'auto'));
-    id('auto').setAttribute('aria-pressed', String(settings.theme === 'auto'));
+    id('light').setAttribute('aria-pressed', String(settings.theme !== 'dark'));
   }
   function openView(name, title) {
     resetClear();
@@ -1425,9 +1351,6 @@ h1{font-size:24px;font-weight:700}
   id('today').onclick = function () { goMonth(0); };
   id('next').onclick = function () { goMonth(1); };
   id('clear-small').onclick = confirmClear;
-  id('clear-done').onclick = function () {
-    shopping.checked.slice().forEach(function (n) { mutate('remove', n); });
-  };
   id('clear-large').onclick = confirmClear;
   id('product-form').onsubmit = function (event) {
     event.preventDefault();
@@ -1439,7 +1362,7 @@ h1{font-size:24px;font-weight:700}
     mutate('add', value);
     field.value = '';
   };
-  ['light','dark','auto'].forEach(function (theme) {
+  ['light','dark'].forEach(function (theme) {
     id(theme).onclick = function () { settings.theme = theme; applySettings(); };
   });
   COLORS.forEach(function (entry, index) {
@@ -1482,13 +1405,6 @@ h1{font-size:24px;font-weight:700}
     var nextBeep = 0;
     var audio;
     var tone;
-    var timerCard = document.querySelector('.timer-card');
-    var presets = [1, 3, 5, 10, 15, 30].map(function (n) {
-      var node = button(n + ' min', function () { change(n); });
-      node.className = 'preset';
-      id('timer-presets').appendChild(node);
-      return { node:node, n:n };
-    });
 
     function enableSound() {
       try {
@@ -1561,16 +1477,11 @@ h1{font-size:24px;font-weight:700}
       play.disabled = !deadline && !minutes;
       minus.disabled = !!deadline || minutes === 0;
       plus.disabled = !!deadline || minutes === limit;
-      presets.forEach(function (entry) {
-        entry.node.disabled = !!deadline;
-        entry.node.setAttribute('aria-pressed', String(entry.n === minutes));
-      });
       dial.setAttribute('aria-disabled', deadline ? 'true' : 'false');
       dial.setAttribute('aria-valuenow', minutes);
       dial.setAttribute('aria-valuetext', minutes + ' minutos');
       put(id('timer-status'), finished ? '¡Tiempo terminado!' : '');
       id('timer-alarm').hidden = !finished;
-      timerCard.classList.toggle('ringing', finished);
     }
     function change(value) {
       if (deadline) { return; }
@@ -1691,7 +1602,7 @@ h1{font-size:24px;font-weight:700}
     }
     var top = dashboard.getBoundingClientRect().top + (window.pageYOffset || 0);
     var slots = dashboard.querySelectorAll('.shop-slot,.calendar-slot');
-    var rowHeight = window.innerWidth > 660 ? Math.max(390, height - top - 282) + 'px' : '';
+    var rowHeight = window.innerWidth > 660 ? Math.max(415, height - top - 252) + 'px' : '';
     for (var i = 0; i < slots.length; i++) { slots[i].style.minHeight = rowHeight; }
 
   }
@@ -1703,5 +1614,4 @@ h1{font-size:24px;font-weight:700}
 </script>
 </body>
 </html>
-
 
