@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Centralita">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Centralita · KD Home · Demo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fafafa;font:18px -apple-system,"Helvetica Neue",Arial,sans-serif;text-align:center;margin:0;-webkit-user-select:none}
+header{height:12vh;position:relative;padding-top:4vh;font-size:26px;font-weight:500}
+time,header button{position:absolute;top:3vh;line-height:6vh;font-size:18px}
+time{left:4%;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-appearance:none}
+header button{right:4%;color:#66b7ff;font-size:17px}
+main{margin:0 4%;height:76vh}
+section,aside{width:48.5%;float:left;height:100%;position:relative}
+aside,.card,#history{background:#1b1b1c;border-radius:24px}
+aside{float:right;padding:3vh 2%}
+#orb{width:37vh;height:37vh;max-width:98%;display:block;margin:0 auto;color:#888}
+#halo{opacity:0}
+.on #halo{opacity:1}
+.on #orb,.on #state{color:#51b1ff}
+#state{font-size:23px;margin:1.7vh 0;color:#ccc;font-weight:400}
+.card{position:absolute;bottom:0;width:100%;height:27vh;padding:2.4vh 2%}
+.title{text-align:left;margin:0 4% 2vh;font-size:20px}
+#mode{border-left:1px solid #555;margin-left:12px;padding-left:12px;font-size:17px;color:#bbb}
+.mode{width:32%;font-size:16px;color:#ccc;vertical-align:top}
+.mode svg{display:block;margin:0 auto 1vh;width:10vh;height:10vh;border:1px solid #666;border-radius:50%;padding:2.35vh;stroke:#fff;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mode[aria-pressed=true] svg{background:#0079ed;border-color:#289fff}
+.mode[aria-pressed=true]{color:#74baff}
+#prompt{font-size:20px;margin:0;line-height:4vh}
+#dots{height:7vh;padding-top:1.5vh}
+#dots i{display:inline-block;width:15px;height:15px;border-radius:50%;border:1px solid #aaa;margin:0 8px}
+#dots i.full{background:#57adff;border-color:#57adff}
+#keys button{width:30%;height:10vh;margin:.65vh 1.5%;border-radius:18px;background:#303032;font-size:31px}
+#keys button.fn{font-size:16px;background:#242426;color:#ccc}
+#keys button:active,.mode:active svg{background:#056bc4}
+#action{background:#087be7;width:96%;height:9vh;margin-top:2vh;border-radius:30px;font-size:21px;font-weight:500}
+#action:disabled{background:#343436;color:#bbb}
+footer{margin:3vh auto 0;color:#c0c0c4;font-size:16px}
+strong{color:#ffca78;font-weight:500}
+#history{position:absolute;left:5%;right:5%;top:12vh;height:76vh;padding:24px;overflow:auto;box-shadow:0 0 0 100vmax rgba(0,0,0,.8);text-align:left}
+#history button{float:right;color:#6abaff;padding:10px}
+#history p{padding:12px;border-bottom:1px solid #383838}
+[hidden]{display:none!important}
+@media(orientation:portrait){
+header{height:8vh;padding-top:2.5vh;font-size:22px}time,header button{top:1vh;font-size:15px}
+main{height:84vh}section,aside{float:none;width:100%;height:33vh}
+#orb{width:19vh;height:19vh}#state{position:absolute;top:6vh;left:44%;right:0;font-size:19px}
+#orb{margin-left:9%}.card{height:14vh;padding:1vh 0}.title{font-size:16px;margin-bottom:.5vh}#mode{font-size:14px}
+.mode svg{width:7vh;height:7vh;padding:1.5vh;margin-bottom:.3vh}.mode{font-size:14px}
+aside{height:49vh;margin-top:2vh;padding:1vh 3%}#prompt{font-size:17px}#dots{height:5vh;padding-top:.5vh}
+#keys button{height:6.7vh;margin:.4vh 1.5%;font-size:24px}
+#action{height:6.5vh;margin-top:1vh;font-size:18px}footer{font-size:14px;margin:1.5vh 5%}
+}
+</style></head><body>
+<header><time id="clock"></time>Centralita<button id="log">Registro ›</button></header>
+<main>
+<section id="guard">
+<svg id="orb" viewBox="0 0 300 300" aria-hidden="true">
+<circle cx="150" cy="150" r="149" fill="#292929" stroke="#393939"/>
+<circle cx="150" cy="150" r="89" fill="#373737" stroke="#494949"/>
+<g id="halo"><circle cx="150" cy="150" r="149" fill="#071d35" stroke="#103054"/><circle cx="150" cy="150" r="89" fill="#093c71" stroke="#175592"/></g>
+<circle cx="150" cy="150" r="40" stroke="#161616" stroke-width="6" fill="currentColor" fill-opacity=".28"/>
+<path fill="currentColor" d="M150 129L167 136V153Q167 163 150 171Q133 163 133 153V136Z"/>
+<path fill="white" opacity=".25" d="M150 129L133 136V153Q133 163 150 171Z"/>
+</svg>
+<h1 id="state" aria-live="polite">Guardia desactivada</h1>
+<div class="card"><div class="title">Guardia<span id="mode">Desactivado</span></div>
+<button class="mode" id="m0"><svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H3ZM12 14V17"/></svg>En el hogar</button>
+<button class="mode" id="m1"><svg viewBox="0 0 24 24"><path d="M1 19L10 5L15 12L18 9L23 19Z"/></svg>Fuera de casa</button>
+<button class="mode" id="m2"><svg viewBox="0 0 24 24"><path d="M12 3A9 9 0 1 0 21 13A7 7 0 0 1 12 3Z"/></svg>Suspensión</button>
+</div></section>
+<aside><div id="prompt" aria-live="polite"></div><div id="dots"></div><div id="keys"></div><button id="action"></button></aside>
+</main>
+<footer><strong>DEMO · Sin conexión al Hub</strong> &nbsp; · &nbsp; PIN de prueba 2580 &nbsp; · &nbsp; Estado real desconocido</footer>
+<div id="history" hidden><button id="close">Cerrar ×</button><h2>Registro de prueba</h2>Solo esta sesión · Sin datos de Xiaomi Home<div id="events"></div></div>
+<script>
+(function(){
+function g(id){return document.getElementById(id)}
+var names=['En el hogar','Fuera de casa','Suspensión'],active=-1,selected=1,pin='',timer,n;
+function clock(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function tick(){g('clock').textContent=clock()}
+tick();setInterval(tick,10000);
+function draw(message){
+ var armed=active!==-1,i;
+ g('guard').className=armed?'on':'';
+ g('state').textContent=armed?'Guardia activada':'Guardia desactivada';
+ g('mode').textContent=armed?names[active]:'Desactivado';
+ for(i=0;i<3;i++)g('m'+i).setAttribute('aria-pressed',i===(armed?active:selected)?'true':'false');
+ g('prompt').textContent=message||(armed?'PIN para desarmar':'Armar · '+names[selected]);
+ g('dots').innerHTML='';
+ for(i=0;i<4;i++){var dot=document.createElement('i');if(i<pin.length)dot.className='full';g('dots').appendChild(dot)}
+ g('action').textContent=armed?'Desarmar Alarma':'Armar Alarma';
+ g('action').disabled=pin.length!==4;
+ clearTimeout(timer);if(pin||message)timer=setTimeout(clear,15000)
+}
+function clear(){pin='';draw()}
+function mode(i){g('m'+i).onclick=function(){if(active>=0){draw('Primero desarmá la alarma');return}selected=i;clear()}}
+for(n=0;n<3;n++)mode(n);
+function key(label){
+ var b=document.createElement('button');b.textContent=label;
+ if(label.length>1)b.className='fn';
+ b.onclick=function(){if(label==='Limpiar')pin='';else if(label==='Borrar')pin=pin.slice(0,-1);else if(pin.length<4)pin+=label;draw()};
+ g('keys').appendChild(b)
+}
+'1 2 3 4 5 6 7 8 9 Limpiar 0 Borrar'.split(' ').forEach(key);
+g('action').onclick=function(){
+ if(pin.length!==4)return;
+ var valid=pin==='2580';pin='';
+ if(!valid){draw('PIN incorrecto · Intentá de nuevo');return}
+ var ev=document.createElement('p');
+ ev.textContent=clock()+' · '+(active<0?'Armar Alarma · '+names[selected]:'Desarmar Alarma');
+ g('events').insertBefore(ev,g('events').firstChild);
+ active=active<0?selected:-1;draw()
+};
+function closeLog(){g('history').hidden=true;clear()}
+g('log').onclick=function(){clear();g('history').hidden=false};
+g('close').onclick=closeLog;
+document.addEventListener('visibilitychange',closeLog);window.addEventListener('pagehide',closeLog);draw()
+})();
+</script></body></html>
