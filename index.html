@@ -462,6 +462,8 @@ body.dark{background:#0e1723}
   var previousFocus;
   var clockFields = [];
   var calendarRequests = {};
+  var renderedCalendars = {};
+  var noEvents = [];
   var sources = {};
   var busy = {};
   var resetClearTimer;
@@ -710,7 +712,7 @@ body.dark{background:#0e1723}
         drawWeather('weather-small', false);
         if (view === 'weather') { drawWeather('weather-large', true); }
       }
-      if (today.slice(0, 7) !== previous.slice(0, 7)) { loadMonth(today.slice(0, 7), false); }
+      if (previous && today.slice(0, 7) !== previous.slice(0, 7)) { loadMonth(today.slice(0, 7), false); }
     }
   }
   function loadTime() {
@@ -867,12 +869,18 @@ body.dark{background:#0e1723}
     return key >= days[0] && (event.allDay ? key < days[1] : key <= days[1]);
   }
   function monthGrid(target, month, expanded) {
+    var events = months[month] ? months[month].events : noEvents;
+    var selection = expanded ? selectedDay : '';
+    var color = settings.color;
+    var rendered = renderedCalendars[target];
+    if (rendered && rendered.month === month && rendered.day === lastDay &&
+        rendered.selection === selection && rendered.color === color && rendered.events === events) { return; }
+    renderedCalendars[target] = { month:month, day:lastDay, selection:selection, color:color, events:events };
     var root = id(target);
     root.textContent = '';
     var first = worldDate(month);
     var year = first.getUTCFullYear();
     var monthIndex = first.getUTCMonth();
-    var events = months[month] ? months[month].events : [];
     var offsetDay = (first.getUTCDay() + 6) % 7;
     var count = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
     var table = el('table');
@@ -941,14 +949,17 @@ body.dark{background:#0e1723}
     if (cached) { return cached.source + (cached.partial ? ' · primeros 250 eventos' : ''); }
     return 'Eventos sin configurar';
   }
+  function updateCalendarNotes() {
+    if (!lastDay) { return; }
+    put(id('calendar-state'), calendarNote(lastDay.slice(0, 7)));
+    if (view === 'calendar' && shownMonth) { put(id('events-state'), calendarNote(shownMonth)); }
+  }
   function drawCalendar() {
     if (!lastDay) { return; }
-    var current = lastDay.slice(0, 7);
-    monthGrid('calendar-small', current, false);
-    put(id('calendar-state'), calendarNote(current));
+    updateCalendarNotes();
+    monthGrid('calendar-small', lastDay.slice(0, 7), false);
     if (view !== 'calendar' || !shownMonth) { return; }
     monthGrid('calendar-large', shownMonth, true);
-    put(id('events-state'), calendarNote(shownMonth));
     var root = id('events');
     root.textContent = '';
     var cached = months[shownMonth];
@@ -996,7 +1007,7 @@ body.dark{background:#0e1723}
         (!force && months[month] && now() - months[month].saved < 300000 && !calendarRequests[month])) { return; }
     calendarRequests[month] = 'loading';
     busy['cal-' + month] = true;
-    drawCalendar();
+    updateCalendarNotes();
     updateStatus();
     var end = monthShift(month, 1);
     var startIso = month + '-01T00:00:00-06:00';
@@ -1006,13 +1017,20 @@ body.dark{background:#0e1723}
     function finish(error, entries, label, partial) {
       delete busy['cal-' + month];
       calendarRequests[month] = error || '';
+      var eventsChanged = false;
       if (!error) {
         entries.sort(function (a, b) {
           var left = a.allDay ? worldDate(a.start).getTime() + 21600000 : a.start;
           var right = b.allDay ? worldDate(b.start).getTime() + 21600000 : b.start;
           return left - right;
         });
-        months[month] = { events:entries, saved:now(), source:label, partial:partial };
+        var previous = months[month] && months[month].events;
+        eventsChanged = !previous || previous.length !== entries.length || entries.some(function (event, index) {
+          var old = previous[index];
+          return event.start !== old.start || event.end !== old.end ||
+            event.allDay !== old.allDay || event.title !== old.title;
+        });
+        months[month] = { events:eventsChanged ? entries : previous, saved:now(), source:label, partial:partial };
         var keys = Object.keys(months);
         keys.sort(function (a, b) { return months[b].saved - months[a].saved; });
         keys.slice(8).forEach(function (old) { delete months[old]; delete calendarRequests[old]; });
@@ -1021,7 +1039,8 @@ body.dark{background:#0e1723}
       if (month === lastDay.slice(0, 7)) {
         source('calendar', 'Agenda: ' + (error && months[month] ? 'copia guardada' : error), error, !error);
       } else { updateStatus(); }
-      drawCalendar();
+      if (eventsChanged) { drawCalendar(); }
+      else { updateCalendarNotes(); }
     }
     function fallback(reason) {
       if (!canConnect) { finish(reason || 'Sin configurar'); return; }
@@ -1120,15 +1139,16 @@ body.dark{background:#0e1723}
     root.textContent = '';
     if (!shopping.items.length) { root.appendChild(el('li', 'La lista está vacía', 'muted')); }
     shopping.items.forEach(function (name) {
-      var checked = productIndex(shopping.checked, name) >= 0;
       var row = el('li');
-      var toggle = button('', function () { mutate('check', name, !checked); });
+      var toggle = button('', function () {
+        mutate('check', name, productIndex(shopping.checked, name) < 0, this);
+      });
       toggle.className = 'item-check';
-      toggle.setAttribute('aria-pressed', String(checked));
       toggle.setAttribute('data-item', name);
-      var mark = el('span', checked ? '✓' : '○', 'item-mark');
+      var mark = el('span', '', 'item-mark');
       mark.setAttribute('aria-hidden', 'true');
       toggle.appendChild(mark);
+      updateShopCheck(toggle, productIndex(shopping.checked, name) >= 0);
       toggle.appendChild(el('span', name, 'item-name'));
       row.appendChild(toggle);
       root.appendChild(row);
@@ -1180,7 +1200,11 @@ body.dark{background:#0e1723}
     put(id('shop-message'), message);
     source('shop', 'Compra: ' + (CONFIG.appsScriptUrl && settings.token ? message : 'modo local'), error, success);
   }
-  function mutate(type, name, checked) {
+  function updateShopCheck(button, checked) {
+    button.setAttribute('aria-pressed', String(checked));
+    put(button.firstChild, checked ? '✓' : '○');
+  }
+  function mutate(type, name, checked, control) {
     if (type === 'add' && shopping.items.length >= 100) {
       put(id('shop-message'), 'La lista admite hasta 100 productos.');
       return;
@@ -1195,7 +1219,8 @@ body.dark{background:#0e1723}
     applyOperation(operation);
     shopping.queue.push(operation);
     saveShop();
-    drawShop();
+    if (control) { updateShopCheck(control, checked); }
+    else { drawShop(); }
     syncShop();
   }
   function syncShop() {
@@ -1223,13 +1248,19 @@ body.dark{background:#0e1723}
         if (retry) { syncShop(); }
         return;
       }
+      var previousItems = shopping.items;
+      var previousChecked = shopping.checked;
       shopping.queue = shopping.queue.slice(batch.length);
       shopping.items = result.items.slice();
       var checked = Array.isArray(result.checked) ? result.checked : [];
       shopping.checked = shopping.items.filter(function (name) { return checked.indexOf(name) >= 0; });
       shopping.queue.forEach(applyOperation);
       saveShop();
-      drawShop();
+      if (previousItems.length !== shopping.items.length || previousChecked.length !== shopping.checked.length ||
+          shopping.items.some(function (name, index) {
+            return name !== previousItems[index] ||
+              (productIndex(previousChecked, name) >= 0) !== (productIndex(shopping.checked, name) >= 0);
+          })) { drawShop(); }
       shopNote(result.full ? 'Google Sheets · límite de 100 productos' : 'Google Sheets', false, true);
       if (shopping.queue.length || retry) { syncShop(); }
     });
@@ -1405,6 +1436,10 @@ body.dark{background:#0e1723}
     var nextBeep = 0;
     var audio;
     var tone;
+    var renderedRemaining;
+    var renderedMinutes;
+    var renderedRunning;
+    var renderedFinished;
 
     function enableSound() {
       try {
@@ -1463,6 +1498,13 @@ body.dark{background:#0e1723}
           persist();
         }
       }
+      var running = !!deadline;
+      if (renderedRemaining === remaining && renderedMinutes === minutes &&
+          renderedRunning === running && renderedFinished === finished) { return; }
+      renderedRemaining = remaining;
+      renderedMinutes = minutes;
+      renderedRunning = running;
+      renderedFinished = finished;
       var cycle = (remaining % 3600) / 3600;
       var fraction = Math.min(1, cycle * 2);
       var angle = fraction * Math.PI;
